@@ -11,7 +11,8 @@ Ce dépôt suit mon apprentissage de la persistance en Java. Chaque étape est u
 
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
-| JDBC | Mise en place : base de football (clubs et joueurs) | Base PostgreSQL dans Docker, pilote JDBC, fichier de configuration non versionné |
+| JDBC | Football : des clubs et leurs joueurs, interrogés en SQL écrit à la main | Base PostgreSQL dans Docker, DAO, `PreparedStatement`, `ResultSet`, try-with-resources, `SQLException` |
+
 
 ## 🛠️ Technologies et outils
 - Java 21
