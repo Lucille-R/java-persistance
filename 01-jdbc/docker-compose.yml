@@ -1,0 +1,16 @@
+# PostgreSQL de la journée, dans un conteneur.
+#   docker compose up -d       démarre la base (la première fois : crée la base et joue sql/)
+#   docker compose down -v     arrête et efface tout : au prochain up, la base repart de zéro
+services:
+  football-db:
+    image: postgres:17
+    container_name: football-db
+    environment:
+      POSTGRES_DB: football
+      POSTGRES_USER: football
+      POSTGRES_PASSWORD: football
+    ports:
+      # 5433 sur votre poste : le 5432 est souvent pris par le PostgreSQL du tronc commun
+      - "5433:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
