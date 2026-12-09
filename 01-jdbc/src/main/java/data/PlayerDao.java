@@ -6,6 +6,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Le DAO des joueurs : tout le SQL de la table player est ici, et uniquement ici.
@@ -17,13 +19,94 @@ public class PlayerDao {
      */
     public int count() throws SQLException {
         String sql = "SELECT count(*) AS nb_player FROM player";
-        
+
         try (Connection connection = Database.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 resultSet.next();
                 return resultSet.getInt("nb_player");
+            }
+        }
+    }
+
+    /**
+     * Rend tous les joueurs, triés par id.
+     */
+    public List<Player> findAll() throws SQLException {
+        String sql = "SELECT id, last_name, first_name, position, age, shirt_number, team_id FROM player ORDER BY id";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<Player> players = new ArrayList<>();
+                while (resultSet.next()) {
+                    players.add(readPlayer(resultSet));
+                }
+                return players;
+            }
+        }
+    }
+
+    /**
+     * Rend un joueur, trouvé par son id.
+     */
+    public Player findById(int id) throws SQLException {
+        String sql = "SELECT id, last_name, first_name, position, age, shirt_number, team_id FROM player WHERE id = ?";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return readPlayer(resultSet);
+                }
+                return null;
+            }
+        }
+    }
+
+    /**
+     * Rend les joueurs, trouvés selon leur position.
+     */
+    public List<Player> findByPosition(String position) throws SQLException {
+        String sql = "SELECT id, last_name, first_name, position, age, shirt_number, team_id FROM player WHERE position = ? ORDER BY id";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, position);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<Player> players = new ArrayList<>();
+                while (resultSet.next()) {
+                    players.add(readPlayer(resultSet));
+                }
+                return players;
+            }
+        }
+    }
+
+    /**
+     * Rend les joueurs portant ce nom.
+     */
+    public List<Player> findByName(String lastName) throws SQLException {
+        String sql = "SELECT id, last_name, first_name, position, age, shirt_number, team_id FROM player WHERE last_name = ? ORDER BY id";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, lastName);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<Player> players = new ArrayList<>();
+                while (resultSet.next()) {
+                    players.add(readPlayer(resultSet));
+                }
+                return players;
             }
         }
     }
