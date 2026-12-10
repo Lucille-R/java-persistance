@@ -6,7 +6,6 @@ import java.util.List;
 
 /**
  * Point d'entrée du projet Football.
- * <p>
  * Une règle : aucune requête SQL ici. Le SQL est porté par les DAO, dans data.
  * Le main appelle juste les méthodes des DAO et affiche le résultat.
  */
@@ -59,6 +58,12 @@ public class Main {
                     System.out.println(playerCalled.describe());
                 }
             }
+            System.out.println();
+
+            Player newcomer = new Player(0, "Petit", "Inès", "forward", 22, 19, 6);
+            System.out.println("--- Mercato ---");
+            System.out.println("insert : " + playerDao.insert(newcomer));
+            System.out.println(playerDao.count() + " joueurs en base");
             System.out.println();
 
         } catch (SQLException e) {

@@ -6,6 +6,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -110,6 +111,31 @@ public class PlayerDao {
             }
         }
     }
+
+    /**
+     * Ajoute un joueur dans la base.
+     * Rend true si la ligne a bien été ajoutée.
+     */
+    public boolean insert(Player player) throws SQLException {
+        String sql = "INSERT INTO player "
+                    + "(last_name, first_name, position, age, shirt_number, team_id) "
+                    + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = Database.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, player.getLastName());
+            statement.setString(2, player.getFirstName());
+            statement.setString(3, player.getPosition());
+            statement.setInt(4, player.getAge());
+            statement.setInt(5, player.getShirtNumber());
+            statement.setObject(6, player.getTeamId(), Types.INTEGER); // accepte null
+
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+
 
     /**
      * Fourni : range la ligne courante du ResultSet dans un Player.
