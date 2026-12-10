@@ -1,0 +1,16 @@
+# PostgreSQL de J11, dans un conteneur, à côté de celui de J10.
+#   docker compose up -d       démarre la base (la première fois : crée la base et joue sql/)
+#   docker compose down -v     arrête et efface tout : au prochain up, la base repart de zéro
+services:
+  football-jpa-db:
+    image: postgres:17
+    container_name: football-jpa-db
+    environment:
+      POSTGRES_DB: football
+      POSTGRES_USER: football
+      POSTGRES_PASSWORD: football
+    ports:
+      # 5434 sur votre poste : le 5433 est pris par la base de J10
+      - "5434:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d

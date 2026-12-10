@@ -12,7 +12,7 @@ Ce dépôt suit mon apprentissage de la persistance en Java. Chaque étape est u
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
 | JDBC | Football : clubs et joueurs interrogés en SQL écrit à la main | DAO, `PreparedStatement`, requêtes paramétrées, PostgreSQL dans Docker |
-
+| JPA | Football : la même base, avec un ORM | Spring Boot, Spring Data JPA, Hibernate |
 
 ## 🛠️ Technologies et outils
 - Java 21
@@ -20,20 +20,29 @@ Ce dépôt suit mon apprentissage de la persistance en Java. Chaque étape est u
 - PostgreSQL 17
 - Docker
 - JDBC
+- Spring Boot, Spring Data JPA, Hibernate
 - IntelliJ IDEA
 
 ## 📂 Structure du projet
 
 ```
 java-persistance/
-├── 01-jdbc/
+├── 01-jdbc/                 ← SQL écrit à la main
 │   ├── sql/                 ← création et remplissage des tables team et player
 │   ├── src/main/java/
 │   │   ├── data/            ← connexion et DAO : tout le SQL est ici
 │   │   ├── model/           ← Player : une ligne de la base devient un objet
 │   │   └── Main.java
 │   ├── config.properties.example
-│   ├── docker-compose.yml
+│   ├── docker-compose.yml   ← base sur le port 5433
+│   └── pom.xml
+├── 02-jpa/                  ← la même base, avec JPA / Hibernate
+│   ├── sql/                 ← les mêmes tables et les mêmes données
+│   ├── src/main/java/football/
+│   │   └── FootballJpaApplication.java
+│   ├── src/main/resources/
+│   │   └── application.properties
+│   ├── docker-compose.yml   ← base sur le port 5434
 │   └── pom.xml
 └── README.md
 ```
@@ -45,13 +54,17 @@ java-persistance/
 **Avec IntelliJ IDEA**
 1. Cloner le dépôt : `git clone https://github.com/Lucille-R/java-persistance.git`
 2. Dans le dossier de l'exercice (ex. `01-jdbc`), démarrer la base : `docker compose up -d`
-3. Copier `config.properties.example` en `config.properties` et le remplir avec les valeurs de `docker-compose.yml`.
+3. Pour `01-jdbc` uniquement : copier `config.properties.example` en `config.properties` et le remplir avec les valeurs de `docker-compose.yml`.
 4. Ouvrir le dossier de l'exercice dans IntelliJ (le projet Maven est détecté automatiquement).
-5. Lancer la méthode `main` de `Main`.
+5. Lancer la classe principale : `Main` pour `01-jdbc`, `FootballJpaApplication` pour `02-jpa`.
 
-**En ligne de commande** (Maven installé, depuis le dossier de l'exercice)
+**En ligne de commande** (depuis le dossier de l'exercice)
 ```bash
+# 01-jdbc (Maven installé)
 mvn compile exec:java -Dexec.mainClass=Main
+
+# 02-jpa (Maven Wrapper fourni, Maven non nécessaire)
+./mvnw spring-boot:run
 ```
 
 ## 👤 Auteure
