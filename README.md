@@ -12,7 +12,7 @@ Ce dépôt suit mon apprentissage de la persistance en Java. Chaque étape est u
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
 | JDBC | Football : clubs et joueurs interrogés en SQL écrit à la main | DAO, `PreparedStatement`, requêtes paramétrées, PostgreSQL dans Docker |
-| JPA | Football : la même base, avec un ORM | Spring Boot, Spring Data JPA, Hibernate |
+| JPA | Football : la même base, avec un ORM | Spring Boot, entité JPA, repository Spring Data, injection de dépendances |
 
 ## 🛠️ Technologies et outils
 - Java 21
@@ -39,6 +39,8 @@ java-persistance/
 ├── 02-jpa/                  ← la même base, avec JPA / Hibernate
 │   ├── sql/                 ← les mêmes tables et les mêmes données
 │   ├── src/main/java/football/
+│   │   ├── data/            ← PlayerRepository : une interface, Spring Data écrit la classe
+│   │   ├── model/           ← Player : une entité JPA
 │   │   └── FootballJpaApplication.java
 │   ├── src/main/resources/
 │   │   └── application.properties
