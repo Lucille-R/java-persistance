@@ -8,7 +8,7 @@ public class Player {
     private final String position;
     private final int age;
     private final int shirtNumber;
-    private final Integer teamId; // Integer, pas int : un joueur peut n'avoir aucun club (null)
+    private Integer teamId; // Integer, pas int : un joueur peut n'avoir aucun club (null)
 
     public Player(int id, String lastName, String firstName, String position,
                   int age, int shirtNumber, Integer teamId) {
@@ -47,6 +47,10 @@ public class Player {
 
     public Integer getTeamId() {
         return teamId;
+    }
+
+    public void setTeamId(Integer teamId) {
+        this.teamId = teamId;
     }
 
     // Le joueur, en une ligne lisible
