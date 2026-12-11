@@ -42,8 +42,8 @@ public class Main {
             if (playersInPosition.isEmpty()) {
                 System.out.println("Aucun joueur avec la position : " + searchedPosition);
             } else {
-                for (Player playerOfPosition : playersInPosition) {
-                    System.out.println(playerOfPosition.describe());
+                for (Player playerInPosition : playersInPosition) {
+                    System.out.println(playerInPosition.describe());
                 }
             }
             System.out.println();

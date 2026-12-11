@@ -12,7 +12,7 @@ Ce dépôt suit mon apprentissage de la persistance en Java. Chaque étape est u
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
 | JDBC | Football : clubs et joueurs interrogés en SQL écrit à la main | DAO, `PreparedStatement`, requêtes paramétrées, PostgreSQL dans Docker |
-| JPA | Football : la même base, avec un ORM | Spring Boot, entité JPA, repository Spring Data, injection de dépendances |
+| JPA | Football : la même base, avec un ORM | Spring Boot, entité JPA, repository Spring Data, requêtes dérivées |
 
 ## 🛠️ Technologies et outils
 - Java 21
